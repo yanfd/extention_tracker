@@ -16,5 +16,41 @@
     "screenshot_path": "uploads/b1d8086f-6585-4c7b-9a7f-691e10786bdd.png",
     "created_at": "2025-12-30T15:56:34.612206",
     "status": "open"
+  },
+  {
+    "id": "808ec4e3-9e3f-4c6f-bbd5-4dbf949b5806",
+    "title": "bug标题",
+    "description": "bug描述",
+    "project": "www.google.com",
+    "screenshot_path": "uploads/d0d02015-f2cb-4db6-8c68-985b5bef1d6c.png",
+    "created_at": "2025-12-30T16:04:36.159670",
+    "status": "open"
+  },
+  {
+    "id": "cdfb8279-4af8-4c90-a2ac-d2b17f0f5467",
+    "title": "bug标题",
+    "description": "bug描述",
+    "project": "www.google.com",
+    "screenshot_path": "uploads/2625bf27-c8b2-4811-b5d1-7207fc44b9b9.png",
+    "created_at": "2025-12-30T16:05:15.861581",
+    "status": "open"
+  },
+  {
+    "id": "86ac3d1d-6d8e-43bc-b42a-eec8b7e348e4",
+    "title": "测试标题",
+    "description": "测试描述",
+    "project": "631",
+    "screenshot_path": "uploads/034f9dea-3695-4654-b77f-a298b5752c97.png",
+    "created_at": "2025-12-30T16:10:47.602733",
+    "status": "open"
+  },
+  {
+    "id": "b1231899-da60-43dd-9f4b-da9a89047e74",
+    "title": "能力评估问题标题",
+    "description": "能力评估描述",
+    "project": "631",
+    "screenshot_path": "uploads/f7f519e1-981f-4268-9146-312c4888666e.png",
+    "created_at": "2025-12-30T16:11:45.482120",
+    "status": "open"
   }
 ]

@@ -33,14 +33,29 @@ document.addEventListener("keydown", (event) => {
 
 function triggerCapture() {
     console.log("'bb' trigger detected. Requesting screenshot...");
-    chrome.runtime.sendMessage({ action: "CAPTURE_SCREENSHOT" }, (response) => {
-        if (response?.dataUrl) {
-            console.log("Screenshot captured!");
-            mountModal(response.dataUrl);
-        } else {
-            console.error("Screenshot failed:", response?.error);
-        }
-    });
+
+    if (typeof chrome === "undefined" || !chrome.runtime || !chrome.runtime.sendMessage) {
+        alert("Extension context invalidated. Please refresh the page.");
+        return;
+    }
+
+    try {
+        chrome.runtime.sendMessage({ action: "CAPTURE_SCREENSHOT" }, (response) => {
+            if (chrome.runtime.lastError) {
+                console.error("Runtime error:", chrome.runtime.lastError);
+                return;
+            }
+            if (response?.dataUrl) {
+                console.log("Screenshot captured!");
+                mountModal(response.dataUrl);
+            } else {
+                console.error("Screenshot failed:", response?.error);
+            }
+        });
+    } catch (e) {
+        console.error("Context invalidated or other error:", e);
+        alert("Please refresh the page to reconnect the extension.");
+    }
 }
 
 function mountModal(screenshotUrl: string) {

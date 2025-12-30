@@ -7,6 +7,8 @@ import uuid
 import json
 from datetime import datetime
 
+from fastapi.staticfiles import StaticFiles
+
 app = FastAPI(title="Extension Tracker API")
 
 # Configure CORS
@@ -17,6 +19,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Serve uploaded images
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
 # Ensure directories exist
 os.makedirs("uploads", exist_ok=True)
@@ -73,10 +78,50 @@ def create_issue(issue: IssueCreate):
         
         issues.append(new_issue)
         
-        with open(ISSUES_FILE, "w") as f:
-            json.dump(issues, f, indent=2)
+        with open(ISSUES_FILE, "w", encoding="utf-8") as f:
+            json.dump(issues, f, indent=2, ensure_ascii=False)
             
         return {"code": 200, "msg": "Issue created successfully", "data": new_issue}
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/issues")
+def get_issues():
+    if not os.path.exists(ISSUES_FILE):
+        return {"code": 200, "data": []}
+    
+    with open(ISSUES_FILE, "r", encoding="utf-8") as f:
+        try:
+            issues = json.load(f)
+            # Sort by created_at desc
+            issues.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+            return {"code": 200, "data": issues}
+        except json.JSONDecodeError:
+            return {"code": 200, "data": []}
+
+class IssueUpdate(BaseModel):
+    status: str
+
+@app.put("/issues/{issue_id}")
+def update_issue(issue_id: str, update: IssueUpdate):
+    if not os.path.exists(ISSUES_FILE):
+        raise HTTPException(status_code=404, detail="No issues found")
+    
+    with open(ISSUES_FILE, "r", encoding="utf-8") as f:
+        issues = json.load(f)
+    
+    found = False
+    for issue in issues:
+        if issue["id"] == issue_id:
+            issue["status"] = update.status
+            found = True
+            break
+            
+    if not found:
+        raise HTTPException(status_code=404, detail="Issue not found")
+        
+    with open(ISSUES_FILE, "w", encoding="utf-8") as f:
+        json.dump(issues, f, indent=2, ensure_ascii=False)
+        
+    return {"code": 200, "msg": "Updated successfully"}

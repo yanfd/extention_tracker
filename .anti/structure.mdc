@@ -30,10 +30,40 @@ tailwindcss。组件可以shadcn。颜色不要花里胡哨。灰黑白淡蓝深
 ## 其他项目 (可选)
 
 ### 启动方式
-<!-- 待填写 -->
+**Backend**:
+```bash
+cd backend
+source venv/bin/activate
+uvicorn main:app --reload --port 8000
+```
 
+**Extension**:
+1. `cd extension && npm run build`
+2. Chrome -> Load Unpacked -> `extension/dist`
+
+## 目录结构 (Directory Structure)
+
+### Backend (`/backend`)
+- `main.py`: FastAPI 主入口。提供 HTTP API (`GET /issues`, `POST /issues`, `PUT /issues/{id}`) 和静态图片服务 (`/uploads`)。
+- `data/issues.json`: 数据存储文件。存储所有 Issues 的 JSON 列表。
+- `uploads/`: 图片存储目录。保存通过截图获取的 PNG 文件。
+- `requirements.txt`: Python 依赖包 (fastapi, uvicorn, aiofiles 等)。
+
+### Extension (`/extension`)
+- `manifest.json`: Chrome 插件配置 (Manifest V3)。定义了权限、Background Script 和 Content Script。
+- `vite.config.ts`: Vite 构建配置，支持 React 和 CRX 插件。
+- `src/`
+    - `background/service-worker.ts`: 后台脚本。主要负责调用 `chrome.tabs.captureVisibleTab` 进行截图。
+    - `content/`
+        - `content-script.tsx`: 注入页面的脚本。监听 "bb" 双击事件，挂载 Shadow DOM。
+        - `Modal.tsx`: 提交问题的弹窗组件 (React)。
+    - `App.tsx`: 插件管理面板 (Popup)。展示问题列表、截图预览，支持状态流转 (Open/Done)。
+    - `index.css`: 全局样式 (TailwindCSS v4)。
+    - `lib/utils.ts`: Shadcn UI 工具函数 (`cn`).
 
 ## 通用规范
 
 ### 前后端联调
-restful 
+- API Base URL: `http://localhost:8000`
+- 数据格式: JSON (UTF-8)
+- 认证: 暂无 (MVP)

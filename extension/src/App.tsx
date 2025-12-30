@@ -87,7 +87,7 @@ function App() {
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 sticky top-0 z-10">
         <div className="flex items-center gap-2">
-          <div className="p-2 bg-indigo-600 rounded-lg">
+          <div className="p-2 bg-blue-600 rounded-lg">
             <FolderGit2 className="w-5 h-5 text-white" />
           </div>
           <h1 className="text-lg font-bold">Extension Tracker</h1>
@@ -133,14 +133,14 @@ function App() {
                     className={`group relative bg-white dark:bg-slate-900 rounded-xl border transition-all hover:shadow-md
                       ${issue.status === 'done'
                         ? 'border-slate-200 dark:border-slate-800 opacity-60'
-                        : 'border-slate-200 dark:border-slate-800 border-l-4 border-l-indigo-500'
+                        : 'border-slate-200 dark:border-slate-800 border-l-4 border-l-blue-500'
                       }`}
                   >
                     <div className="flex gap-4 p-4">
                       {/* Status Toggle */}
                       <button
                         onClick={() => toggleStatus(issue.id, issue.status)}
-                        className={`mt-1 flex-shrink-0 transition-colors ${issue.status === 'done' ? 'text-green-500' : 'text-slate-300 hover:text-indigo-500'
+                        className={`mt-1 flex-shrink-0 transition-colors ${issue.status === 'done' ? 'text-green-500' : 'text-slate-300 hover:text-blue-500'
                           }`}
                       >
                         {issue.status === 'done' ? <CheckCircle2 className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
@@ -168,7 +168,7 @@ function App() {
                               href={getScreenshotUrl(issue.screenshot_path)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs text-indigo-500 hover:text-indigo-600 font-medium"
+                              className="inline-flex items-center gap-1 text-xs text-blue-500 hover:text-blue-600 font-medium"
                             >
                               <ExternalLink className="w-3 h-3" />
                               View Screenshot

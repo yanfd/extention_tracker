@@ -15,7 +15,7 @@
     "project": "business.google.com",
     "screenshot_path": "uploads/b1d8086f-6585-4c7b-9a7f-691e10786bdd.png",
     "created_at": "2025-12-30T15:56:34.612206",
-    "status": "open"
+    "status": "done"
   },
   {
     "id": "808ec4e3-9e3f-4c6f-bbd5-4dbf949b5806",
@@ -42,7 +42,7 @@
     "project": "631",
     "screenshot_path": "uploads/034f9dea-3695-4654-b77f-a298b5752c97.png",
     "created_at": "2025-12-30T16:10:47.602733",
-    "status": "open"
+    "status": "done"
   },
   {
     "id": "b1231899-da60-43dd-9f4b-da9a89047e74",
@@ -51,6 +51,42 @@
     "project": "631",
     "screenshot_path": "uploads/f7f519e1-981f-4268-9146-312c4888666e.png",
     "created_at": "2025-12-30T16:11:45.482120",
+    "status": "done"
+  },
+  {
+    "id": "98d00bee-4375-48a3-b512-1a69c50e2c64",
+    "title": "bug缺陷标题",
+    "description": "bug缺陷描述",
+    "project": "google",
+    "screenshot_path": "uploads/8e9b2008-dbe5-41ac-8b80-b786d5ad290e.png",
+    "created_at": "2025-12-30T16:25:15.519257",
+    "status": "open"
+  },
+  {
+    "id": "c137c46b-d944-4259-bfaf-48b44097cd94",
+    "title": "bug标题",
+    "description": "bug描述",
+    "project": "123",
+    "screenshot_path": "uploads/1fb81f1d-b85f-4efe-9acc-f0a97abfefb8.png",
+    "created_at": "2026-01-04T16:26:28.033699",
+    "status": "open"
+  },
+  {
+    "id": "a78c7a69-8f58-49c5-ab23-f07aab91e07f",
+    "title": "bug标题",
+    "description": "bug描述",
+    "project": "1234",
+    "screenshot_path": "uploads/c0f1de85-c79e-4595-a958-4822131795f7.png",
+    "created_at": "2026-01-04T16:30:27.296770",
+    "status": "open"
+  },
+  {
+    "id": "086a7f67-3ebe-4754-95f3-8d0070ef80a7",
+    "title": "问题标题",
+    "description": "问题描述",
+    "project": "test项目",
+    "screenshot_path": "uploads/bd7a21ef-cb8d-4218-9cb1-ced85d5b8a2b.png",
+    "created_at": "2026-01-04T16:48:30.960991",
     "status": "open"
   }
 ]
